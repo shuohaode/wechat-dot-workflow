@@ -1,4 +1,4 @@
-# 只跟踪公开笔记和虚构示例，避免误提交真实聊天或图文包。
+# 只跟踪公开笔记、示例代码和虚构数据，避免误提交真实聊天或图文包。
 /*
 !/.gitignore
 !/README.md
@@ -6,7 +6,12 @@
 !/examples/
 /docs/*
 !/docs/wechat.md
+!/docs/transfer.md
 !/docs/dot.md
 /examples/*
 !/examples/messages.json
 !/examples/result.json
+!/examples/wechat_rows.py
+!/examples/handoff.py
+!/examples/replay.py
+!/examples/test_workflow.py
