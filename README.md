@@ -4,7 +4,7 @@
 
 我的做法是把读取和判断分开。**微信端只记录新出现的消息，云端助手 Dot 每次结合本营业日的全部记录，重新判断谁要什么。** 每个判断都带上原消息编号，方便回头核对。
 
-下面用一次虚构的面包团购，讲解[怎样解析微信消息](docs/wechat.md)、[怎样交给 Dot](docs/transfer.md)。也可以用 Python 在本机[离线回放](#离线回放)，看两屏聊天怎样变成一个图文包。
+下面用一次虚构的面包团购，讲解[怎样在 Linux 服务器上登录微信并监听一个群](docs/linux.md)、[怎样解析微信消息](docs/wechat.md)、[怎样交给 Dot](docs/transfer.md)。也可以用 Python 在本机[离线回放](#离线回放)，看两屏聊天怎样变成一个图文包。
 
 ```mermaid
 flowchart LR
@@ -39,22 +39,26 @@ flowchart LR
 
 | 跟着 41 号消息看流程 | 关键代码和材料 |
 | --- | --- |
-| **[① 微信界面怎么读](docs/wechat.md)**　定位目标群，读消息行，区分引用和图片，比对前后两屏 | [AT-SPI 读取与增量判断](examples/wechat_rows.py) |
-| **[② 消息怎么传给 Dot](docs/transfer.md)**　本地队列、SQLite 去重、按整点打包、浏览器下载和校验 | [收件与打包](examples/handoff.py) · [工作页请求代码](docs/transfer.md#dot-到底怎样拿到文件) |
-| **[③ Dot 怎么判断](docs/dot.md)**　按发言人还原前后文，独立复核，查回执 | [主任务约定](docs/transfer.md#交给-dot-的主任务怎么写) · [识别提示词](docs/dot.md#识别提示词) |
+| **[① 服务器上怎么运行微信](docs/linux.md)**　虚拟桌面、扫码登录、保持在线、指定群聊和掉线恢复 | [启动脚本](examples/desktop.sh) · [登录与监听逻辑](examples/linux_session.py) |
+| **[② 微信界面怎么读](docs/wechat.md)**　读消息行，区分引用和图片，比对前后两屏 | [AT-SPI 读取与增量判断](examples/wechat_rows.py) |
+| **[③ 消息怎么传给 Dot](docs/transfer.md)**　本地队列、SQLite 去重、按整点打包、浏览器下载和校验 | [收件与打包](examples/handoff.py) · [工作页请求代码](docs/transfer.md#dot-到底怎样拿到文件) |
+| **[④ Dot 怎么判断](docs/dot.md)**　按发言人还原前后文，独立复核，查回执 | [主任务约定](docs/transfer.md#交给-dot-的主任务怎么写) · [识别提示词](docs/dot.md#识别提示词) |
 
 ## 离线回放
 
-下载仓库后，在根目录运行下面的命令。示例只用 Python 标准库，在 Python 3.12 上测试过。
+下载仓库后，在根目录运行下面的命令。两段回放只用 Python 标准库，在 Python 3.12 上测试过。
 
 ```sh
+python examples/linux_session.py
 python examples/replay.py
 ```
 
-回放会比对两屏虚构消息，识别出 2 行重叠和 3 行新增。它故意把 41 号消息重送一次。12 点的包里仍然只有 7 条，按时间排列为 `[31, 34, 37, 36, 41, 45, 46]`。
+第一段模拟二维码过期、手机确认、打开目标群和恢复监听。首次打开群时，已有消息不会入队。切到相似群名的会话，读取就会停止。
+
+第二段比对两屏虚构消息，识别出 2 行重叠和 3 行新增。它故意把 41 号消息重送一次。12 点的包里仍然只有 7 条，按时间排列为 `[31, 34, 37, 36, 41, 45, 46]`。
 
 - 想看包内文件，运行 `python examples/replay.py --save`。它会写入 `examples/demo-batch.zip`，已有文件不会被覆盖。每次运行使用新生成的本机密钥，发言人代号和整包摘要会变化。
-- 想检查切群、断档、时间边界和附件缺失等情况，运行 `python -m unittest discover -s examples -v`。可查看[测试用例](examples/test_workflow.py)。
+- 想检查切群、断档、时间边界和附件缺失等情况，运行 `python -m unittest discover -s examples -v`。可查看[会话测试](examples/test_linux_session.py)和[消息处理测试](examples/test_workflow.py)。
 
 [回放程序](examples/replay.py)用虚构消息模拟界面，用内存数据库和本地函数模拟服务。它在核对图文包后结束，不访问真实账号、不联网、不调用模型。完整的微信桌面环境、工作页和部署配置由具体应用自行提供。
 

@@ -1,4 +1,4 @@
-[返回案例](../README.md) · [下一步，消息怎么到达 Dot](transfer.md) · [查看 Python 代码](../examples/wechat_rows.py)
+[返回案例](../README.md) · [上一步，Linux 登录与选群](linux.md) · [下一步，消息怎么到达 Dot](transfer.md) · [查看 Python 代码](../examples/wechat_rows.py)
 
 # 从微信界面读出一条新消息
 

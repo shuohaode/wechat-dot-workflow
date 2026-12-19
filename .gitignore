@@ -5,10 +5,14 @@
 !/docs/
 !/examples/
 /docs/*
+!/docs/linux.md
 !/docs/wechat.md
 !/docs/transfer.md
 !/docs/dot.md
 /examples/*
+!/examples/desktop.sh
+!/examples/linux_session.py
+!/examples/test_linux_session.py
 !/examples/messages.json
 !/examples/result.json
 !/examples/wechat_rows.py
