@@ -1,0 +1,20 @@
+{
+  "plan": {
+    "orders": [
+      {
+        "first": 34,
+        "sources": [31, 34, 41],
+        "items": [{"name": "原味贝果", "qty": 3}],
+        "notes": ["分开装"],
+        "dest": "自提"
+      }
+    ],
+    "reviews": [
+      {"id": 46, "why": "未取得图片，需确认是否为订单。"}
+    ],
+    "ignored": [37, 36, 45]
+  },
+  "images": [
+    {"id": 46, "decision": "unclear", "text": "未取得图片，无法转写。"}
+  ]
+}

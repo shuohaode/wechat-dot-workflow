@@ -1,0 +1,12 @@
+# 只跟踪公开笔记和虚构示例，避免误提交真实聊天或图文包。
+/*
+!/.gitignore
+!/README.md
+!/docs/
+!/examples/
+/docs/*
+!/docs/wechat.md
+!/docs/dot.md
+/examples/*
+!/examples/messages.json
+!/examples/result.json

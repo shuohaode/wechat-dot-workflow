@@ -1,0 +1,109 @@
+{
+  "day": "2026-05-08",
+  "timezone": "Asia/Shanghai",
+  "cutoff": "12:00",
+  "lastCutoff": "11:00",
+  "menu": {
+    "原味贝果": ["个", 650]
+  },
+  "aliases": {
+    "原味圈": "原味贝果"
+  },
+  "menuRules": {
+    "unit": "按个计数，数量为正整数。菜单单价以分为单位。",
+    "review": "仅在有明确依据时归单。无法确认的图文列入待核对。"
+  },
+  "events": [
+    {
+      "id": 31,
+      "time": "10:46:00",
+      "timeBasis": "received",
+      "sender": "A",
+      "kind": "text",
+      "text": "我自提。",
+      "doubt": false,
+      "image": null
+    },
+    {
+      "id": 34,
+      "time": "10:48:00",
+      "timeBasis": "received",
+      "sender": "A",
+      "kind": "text",
+      "text": "原味贝果要两个。",
+      "doubt": false,
+      "image": null
+    },
+    {
+      "id": 37,
+      "time": "10:49:00",
+      "timeBasis": "divider",
+      "sender": "B",
+      "kind": "multiline",
+      "text": "「引用：原味贝果要两个。」\n多少钱一个？",
+      "doubt": false,
+      "image": null
+    },
+    {
+      "id": 36,
+      "time": "10:53:00",
+      "timeBasis": "received",
+      "sender": "C",
+      "kind": "text",
+      "text": "我要一个原味圈。",
+      "doubt": false,
+      "image": null
+    },
+    {
+      "id": 41,
+      "time": "11:04:00",
+      "timeBasis": "received",
+      "sender": "A",
+      "kind": "text",
+      "text": "改成三个，分开装。",
+      "doubt": false,
+      "image": null
+    },
+    {
+      "id": 45,
+      "time": "11:06:00",
+      "timeBasis": "received",
+      "sender": "C",
+      "kind": "text",
+      "text": "我这单取消。",
+      "doubt": false,
+      "image": null
+    },
+    {
+      "id": 46,
+      "time": "11:08:00",
+      "timeBasis": "received",
+      "sender": "D",
+      "kind": "image",
+      "text": "[图片]",
+      "doubt": false,
+      "image": {"quality": "missing", "sha": "", "w": 0, "h": 0}
+    }
+  ],
+  "last": {
+    "orders": [
+      {
+        "first": 34,
+        "sources": [31, 34],
+        "items": [{"name": "原味贝果", "qty": 2}],
+        "notes": [],
+        "dest": "自提"
+      },
+      {
+        "first": 36,
+        "sources": [36],
+        "items": [{"name": "原味贝果", "qty": 1}],
+        "notes": [],
+        "dest": "取送待确认"
+      }
+    ],
+    "reviews": [],
+    "ignored": [37]
+  },
+  "lastImages": []
+}
